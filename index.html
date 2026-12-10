@@ -184,6 +184,13 @@
     .video-play i{width:0;height:0;border-left:25px solid var(--gold-3);border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
     .video-play:hover{background:rgba(18,22,12,.65);transform:scale(1.05)}
     .video-play.off{opacity:0;pointer-events:none}
+    /* ---------- Música de fundo ---------- */
+    .music-toggle{position:fixed;right:18px;bottom:18px;z-index:80;width:50px;height:50px;border-radius:50%;border:1px solid rgba(185,151,91,.9);background:rgba(18,22,12,.78);color:#e9d9ae;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s,transform .2s;box-shadow:0 10px 24px rgba(18,22,12,.35)}
+    .music-toggle:hover{transform:scale(1.06)}
+    body.music-on .music-toggle{opacity:1;pointer-events:auto}
+    .music-toggle.off{opacity:.55}
+    .music-toggle.off span{position:relative}
+    .music-toggle.off span:after{content:"";position:absolute;left:50%;top:50%;width:30px;height:2px;background:#e9d9ae;transform:translate(-50%,-50%) rotate(-45deg)}
     .presence-gift{max-width:1280px;margin:0 auto 32px;background:linear-gradient(150deg,#232d15,var(--deep));color:var(--ivory);padding:58px 60px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;border:1px solid rgba(185,151,91,.55);box-shadow:0 34px 64px rgba(18,22,12,.35);position:relative;overflow:hidden}.presence-gift:after{content:"Y & G";position:absolute;right:-14px;bottom:-38px;font-family:var(--serif2);font-weight:600;font-size:150px;color:rgba(211,186,133,.09);pointer-events:none}.presence-gift .eyebrow{color:var(--gold-2)}.presence-gift .eyebrow:before{background:var(--gold)}.presence-gift h3{font:400 clamp(40px,4.6vw,60px)/.92 var(--serif);margin:0}.presence-gift h3 em{font-style:italic;font-family:var(--serif2);font-weight:500;color:var(--gold-3)}.presence-gift p{margin:0;font-size:15.5px;line-height:1.65;color:#e6e9e5}.presence-gift p strong{color:#fff}.presence-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;position:relative;z-index:1}.gift-more{max-width:1280px;margin:0 auto 24px;font-size:15px;color:#41494d}
     /* ---------- Galeria ---------- */
     .gallery{padding:125px 7% 0}.gallery-head{max-width:1280px;margin:0 auto 48px;display:flex;justify-content:space-between;align-items:end;gap:30px}.gallery-head p{max-width:340px;margin:0;font-size:15px}.gallery-grid{max-width:1280px;margin:auto;display:grid;grid-template-columns:1.05fr .82fr .82fr .82fr;grid-template-rows:308px 308px;gap:12px}.gallery-item{overflow:hidden;cursor:pointer;position:relative;background:#aaa;border:0;padding:0;text-align:left}.gallery-item:first-child{grid-row:span 2}.gallery-item:nth-child(2){grid-column:span 2}.gallery-item img{height:100%;filter:grayscale(1);transition:transform .8s ease}.gallery-item:hover img,.gallery-item:focus-visible img{transform:scale(1.05)}.gallery-item:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0006,transparent 45%);opacity:.45;box-shadow:inset 0 0 0 1px rgba(211,186,133,.0);transition:.3s}.gallery-item:hover:after{box-shadow:inset 0 0 0 1px rgba(211,186,133,.65)}.gallery-item span{position:absolute;z-index:1;bottom:18px;left:20px;color:#fff;font:26px var(--serif);opacity:0;transition:.25s}.gallery-item:hover span,.gallery-item:focus-visible span{opacity:1}
@@ -299,7 +306,9 @@
   <footer class="footer"><div class="footer-mono">Y <b class="amp">&amp;</b> G</div><div class="footer-rule" aria-hidden="true"><i></i></div><p style="margin:0">Yasmin &amp; Gabriel · MSC Meraviglia · Santos → Búzios · 25 de novembro de 2027</p><div class="footer-row"><span>Três noites em alto-mar</span><a href="#inicio">Voltar ao início ↑</a></div></footer>
   <div class="modal" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box checkout-box"><button class="modal-close" aria-label="Fechar">×</button><p class="checkout-kicker">Finalizar presente</p><h2 id="modalTitle">Um presente de afeto</h2><div class="checkout-item"><img id="modalImg" alt=""><div><p class="checkout-for">Para Yasmin &amp; Gabriel</p><p class="modal-price" id="modalPrice"></p></div></div><div class="dedication"><p class="dedication-title">Antes de pagar, conte quem está presenteando</p><div class="dedication-field"><label for="giftFrom">Em nome de quem vai o presente</label><input id="giftFrom" type="text" autocomplete="name" placeholder="Seu nome"></div><div class="dedication-field"><label for="giftMsg">Mensagem para os noivos (opcional)</label><textarea id="giftMsg" rows="2" placeholder="Escreva um recado carinhoso para Yasmin &amp; Gabriel…"></textarea></div><p class="dedication-note">Depois de pagar, toque no link do WhatsApp aqui embaixo para enviar seu nome e sua mensagem. Assim a Yasmin fica sabendo quem mandou o presente e lê o seu recado. O Pix em si não carrega mensagem.</p></div><div class="pay-methods"><button type="button" class="pay-method is-active" id="tabPix">Pix</button><button type="button" class="pay-method" id="tabCard">Cartão</button></div><div class="pay-panel" id="panelPix"><img class="pix-qr" id="pixQr" alt="QR Code Pix deste presente"><p class="pix-who">Para <strong>Yasmin Bueno Andrade</strong> · Banco C6</p><div class="pix-box"><code id="pixCode"></code><button class="pix-copy" id="copyPix" type="button">Copiar código Pix</button></div><p class="checkout-note">Abra o app do seu banco e pague com o QR Code ou com o código copia e cola. O valor deste presente já vai preenchido, direto para a conta da Yasmin.</p></div><div class="pay-panel" id="panelCard" hidden><p class="checkout-note" id="cardPending">O pagamento no cartão ainda será conectado pelos noivos nesta página. Por enquanto, você pode concluir este presente pelo Pix aqui ao lado ou combinar com a Ariane pelo WhatsApp.</p><a class="button" id="cardLinkBtn" href="#" target="_blank" rel="noopener" hidden>Pagar com cartão</a></div><a class="checkout-wa" id="giftWhats" href="#" target="_top">Ou combine este presente com a Ariane pelo WhatsApp</a></div></div>
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button class="lightbox-close" aria-label="Fechar foto">×</button><figure><img id="lightboxImg" alt=""><figcaption id="lightboxCap"></figcaption></figure></div>
-  <script>
+    <audio id="bgMusic" src="assets/amar-nao-e-pecado.mp3" loop preload="none"></audio>
+  <button id="musicToggle" class="music-toggle" type="button" aria-label="Desligar a música"><span>♪</span></button>
+<script>
     window.__ygMain=1;
     var WA='5511991715234';
     var WA_GIFT='5571996498067';
@@ -381,6 +390,34 @@
         try{document.getElementById('ygSeal').focus({preventScroll:true})}catch(e){try{document.getElementById('ygSeal').focus()}catch(e2){}}
       }
     }
+    /* ===== MÚSICA DE FUNDO — "Amar Não É Pecado" (Luan Santana) =====
+       Começa no primeiro toque do convidado (o selo, "Pular" ou Esc), porque
+       os navegadores não permitem som antes de um toque. Toca em loop
+       enquanto o convidado desce a página. Pausa quando o vídeo do navio
+       toca e volta quando o vídeo para. O botão flutuante liga/desliga. */
+    var bgMusic=document.getElementById('bgMusic'), musicBtn=document.getElementById('musicToggle'),
+        musicWanted=true, musicStarted=false, videoPlaying=false;
+    function startMusic(){
+      if(musicStarted||!bgMusic)return; musicStarted=true;
+      bgMusic.volume=0.5;
+      var p; try{p=bgMusic.play()}catch(e){musicStarted=false;return}
+      if(p&&p.then){p.then(function(){document.body.classList.add('music-on')}).catch(function(){musicStarted=false})}
+      else{document.body.classList.add('music-on')}
+    }
+    function pauseBgMusic(){if(bgMusic&&!bgMusic.paused)bgMusic.pause()}
+    function resumeBgMusic(){
+      if(!bgMusic||!musicWanted||!musicStarted||videoPlaying)return;
+      var p; try{p=bgMusic.play()}catch(e){}
+      if(p&&p.catch)p.catch(function(){});
+    }
+    if(musicBtn)musicBtn.addEventListener('click',function(){
+      if(!bgMusic)return;
+      if(musicWanted){musicWanted=false;pauseBgMusic();musicBtn.classList.add('off');musicBtn.setAttribute('aria-label','Ligar a música')}
+      else{musicWanted=true;musicBtn.classList.remove('off');musicBtn.setAttribute('aria-label','Desligar a música');if(musicStarted)resumeBgMusic();else startMusic()}
+    });
+    if(bgMusic)bgMusic.addEventListener('error',function(){if(musicBtn)musicBtn.style.display='none'});
+    document.addEventListener('pointerdown',function(){startMusic()},{once:true});
+    document.addEventListener('keydown',function(){startMusic()},{once:true});
     /* ===== PAGAMENTO DOS PRESENTES =====
        Pix: chave 12232780503 · Yasmin Bueno Andrade · Banco C6 (QR Code e copia e cola gerados por presente, já com o valor).
        Cartão: cada presente tem o seu link de pagamento Infinity Pay na 8ª posição do array de presentes —
@@ -474,9 +511,9 @@
       b.addEventListener('click',function(){wantPlay=true; ensureVideo(); tryPlay()});
       v.addEventListener('click',function(){ensureVideo()});
       v.addEventListener('canplay',function(){if(wantPlay)tryPlay()});
-      v.addEventListener('play',function(){b.classList.add('off')});
-      v.addEventListener('pause',function(){b.classList.remove('off')});
-      v.addEventListener('ended',function(){b.classList.remove('off')});
+      v.addEventListener('play',function(){b.classList.add('off');videoPlaying=true;pauseBgMusic()});
+      v.addEventListener('pause',function(){b.classList.remove('off');videoPlaying=false;resumeBgMusic()});
+      v.addEventListener('ended',function(){b.classList.remove('off');videoPlaying=false;resumeBgMusic()});
     });
     function closeModal(){modal.classList.remove('open')}
     document.querySelector('.modal-close').addEventListener('click',closeModal);
