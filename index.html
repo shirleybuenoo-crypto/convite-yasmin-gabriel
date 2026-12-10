@@ -306,7 +306,7 @@
   <footer class="footer"><div class="footer-mono">Y <b class="amp">&amp;</b> G</div><div class="footer-rule" aria-hidden="true"><i></i></div><p style="margin:0">Yasmin &amp; Gabriel · MSC Meraviglia · Santos → Búzios · 25 de novembro de 2027</p><div class="footer-row"><span>Três noites em alto-mar</span><a href="#inicio">Voltar ao início ↑</a></div></footer>
   <div class="modal" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box checkout-box"><button class="modal-close" aria-label="Fechar">×</button><p class="checkout-kicker">Finalizar presente</p><h2 id="modalTitle">Um presente de afeto</h2><div class="checkout-item"><img id="modalImg" alt=""><div><p class="checkout-for">Para Yasmin &amp; Gabriel</p><p class="modal-price" id="modalPrice"></p></div></div><div class="dedication"><p class="dedication-title">Antes de pagar, conte quem está presenteando</p><div class="dedication-field"><label for="giftFrom">Em nome de quem vai o presente</label><input id="giftFrom" type="text" autocomplete="name" placeholder="Seu nome"></div><div class="dedication-field"><label for="giftMsg">Mensagem para os noivos (opcional)</label><textarea id="giftMsg" rows="2" placeholder="Escreva um recado carinhoso para Yasmin &amp; Gabriel…"></textarea></div><p class="dedication-note">Depois de pagar, toque no link do WhatsApp aqui embaixo para enviar seu nome e sua mensagem. Assim a Yasmin fica sabendo quem mandou o presente e lê o seu recado. O Pix em si não carrega mensagem.</p></div><div class="pay-methods"><button type="button" class="pay-method is-active" id="tabPix">Pix</button><button type="button" class="pay-method" id="tabCard">Cartão</button></div><div class="pay-panel" id="panelPix"><img class="pix-qr" id="pixQr" alt="QR Code Pix deste presente"><p class="pix-who">Para <strong>Yasmin Bueno Andrade</strong> · Banco C6</p><div class="pix-box"><code id="pixCode"></code><button class="pix-copy" id="copyPix" type="button">Copiar código Pix</button></div><p class="checkout-note">Abra o app do seu banco e pague com o QR Code ou com o código copia e cola. O valor deste presente já vai preenchido, direto para a conta da Yasmin.</p></div><div class="pay-panel" id="panelCard" hidden><p class="checkout-note" id="cardPending">O pagamento no cartão ainda será conectado pelos noivos nesta página. Por enquanto, você pode concluir este presente pelo Pix aqui ao lado ou combinar com a Ariane pelo WhatsApp.</p><a class="button" id="cardLinkBtn" href="#" target="_blank" rel="noopener" hidden>Pagar com cartão</a></div><a class="checkout-wa" id="giftWhats" href="#" target="_top">Ou combine este presente com a Ariane pelo WhatsApp</a></div></div>
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button class="lightbox-close" aria-label="Fechar foto">×</button><figure><img id="lightboxImg" alt=""><figcaption id="lightboxCap"></figcaption></figure></div>
-    <audio id="bgMusic" src="assets/photograph.mp3" loop preload="none"></audio>
+    <audio id="bgMusic" src="assets/photograph.mp3" loop preload="auto"></audio>
   <button id="musicToggle" class="music-toggle" type="button" aria-label="Desligar a música"><span>♪</span></button>
 <script>
     window.__ygMain=1;
@@ -398,7 +398,7 @@
     var bgMusic=document.getElementById('bgMusic'), musicBtn=document.getElementById('musicToggle'),
         musicWanted=true, musicStarted=false, videoPlaying=false;
     function startMusic(){
-      if(musicStarted||!bgMusic)return; musicStarted=true;
+      if(musicStarted||!bgMusic||!musicWanted)return; musicStarted=true;
       bgMusic.volume=0.5;
       var p; try{p=bgMusic.play()}catch(e){musicStarted=false;return}
       if(p&&p.then){p.then(function(){document.body.classList.add('music-on')}).catch(function(){musicStarted=false})}
@@ -416,8 +416,9 @@
       else{musicWanted=true;musicBtn.classList.remove('off');musicBtn.setAttribute('aria-label','Desligar a música');if(musicStarted)resumeBgMusic();else startMusic()}
     });
     if(bgMusic)bgMusic.addEventListener('error',function(){if(musicBtn)musicBtn.style.display='none'});
-    document.addEventListener('pointerdown',function(){startMusic()},{once:true});
-    document.addEventListener('keydown',function(){startMusic()},{once:true});
+    document.addEventListener('pointerdown',function(){if(!musicStarted)startMusic()});
+    document.addEventListener('click',function(){if(!musicStarted)startMusic()});
+    document.addEventListener('keydown',function(){if(!musicStarted)startMusic()});
     /* ===== PAGAMENTO DOS PRESENTES =====
        Pix: chave 12232780503 · Yasmin Bueno Andrade · Banco C6 (QR Code e copia e cola gerados por presente, já com o valor).
        Cartão: cada presente tem o seu link de pagamento Infinity Pay na 8ª posição do array de presentes —
